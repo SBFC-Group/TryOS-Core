@@ -151,6 +151,7 @@
     <Compile Include="Commander.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="CommandObject.vb" />
     <Compile Include="Console.Designer.vb">
       <DependentUpon>Console.vb</DependentUpon>
     </Compile>
@@ -161,6 +162,12 @@
     <Compile Include="CustomControl\CustomController_Handler.vb" />
     <Compile Include="CustomControl\CustomController_Interface.vb" />
     <Compile Include="CustomControl\CustomController_UI_Handler.vb" />
+    <Compile Include="Form1.Designer.vb">
+      <DependentUpon>Form1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form1.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Data Formater.Designer.vb">
       <DependentUpon>Data Formater.vb</DependentUpon>
     </Compile>
@@ -227,6 +234,12 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="ReConsole.Designer.vb">
+      <DependentUpon>ReConsole.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReConsole.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Sniper.Designer.vb">
       <DependentUpon>Sniper.vb</DependentUpon>
     </Compile>
@@ -281,6 +294,9 @@
     <EmbeddedResource Include="Console.resx">
       <DependentUpon>Console.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Data Formater.resx">
       <DependentUpon>Data Formater.vb</DependentUpon>
     </EmbeddedResource>
@@ -310,6 +326,9 @@
       <LastGenOutput>Resources.Designer.vb</LastGenOutput>
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReConsole.resx">
+      <DependentUpon>ReConsole.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Sniper.resx">
       <DependentUpon>Sniper.vb</DependentUpon>

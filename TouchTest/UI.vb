@@ -1,11 +1,17 @@
 ﻿Imports System.Reflection
 
 Public Class UI
+    Public ReadOnly ShellAppIDs As String() = {"825162", "936352", "84364983", "7384648"}
+
+    Public AppsFolder As String = My.Application.Info.DirectoryPath & "\Apps"
     Public SettingsFolder As String = My.Application.Info.DirectoryPath & "\Settings"
     Public WallpaperFolder As String = My.Application.Info.DirectoryPath & "\Wallpapers"
     Public UsersFolder As String = My.Application.Info.DirectoryPath & "\Users"
 
-    Public AllowOnlyVerifyedShellCode As Boolean = False
+    Public DisableOpenFramework As Boolean = False
+    Public DisableCustomCode As Boolean = False
+
+    Public AllowOnlyVerifyedShellCode As Boolean = True
     Public NeedThat As Int64 = 1
 
     'The User that is logged in's Folder
@@ -16,7 +22,6 @@ Public Class UI
             Try
                 TheForm.Close()
             Catch ex As Exception
-
             End Try
         ElseIf Command.Contains("end") = True Then
             Try
@@ -24,14 +29,24 @@ Public Class UI
             Catch ex As Exception
                 System.Threading.Thread.Sleep(1000)
             End Try
-
-        ElseIf Command.Contains("windowmode=mini") = True Then
-            Try
-                TheForm.WindowState = FormWindowState.Minimized
-                TheForm.ShowInTaskbar = False
-            Catch ex As Exception
-
-            End Try
+        ElseIf Command.Contains("windowmode=") = True Then
+            If Command.Contains("normal") = True Then
+                Try
+                    TheForm.WindowState = FormWindowState.Normal
+                Catch ex As Exception
+                End Try
+            ElseIf Command.Contains("maxi") = True Then
+                Try
+                    TheForm.WindowState = FormWindowState.Maximized
+                Catch ex As Exception
+                End Try
+            ElseIf Command.Contains("mini") = True Then
+                Try
+                    TheForm.WindowState = FormWindowState.Minimized
+                    TheForm.ShowInTaskbar = False
+                Catch ex As Exception
+                End Try
+            End If
         ElseIf Command.Contains("run ") = True Then
             Dim Text1 As String = Command
             Text1 = Text1.Replace("Console>", "")
@@ -65,6 +80,14 @@ Public Class UI
         ElseIf Command.Contains("RunTestSniper") = True Then
             Dim gg As New Sniper
             gg.ShowDialog()
+        Else
+            Dim Text1 As String = Command
+            Text1 = Text1.Replace("Console>", "")
+            For Each commandob As CommandObject In ActionList
+                If Text1 = commandob.CommandName Then
+                    commandob.CommandAction?.Invoke()
+                End If
+            Next
         End If
     End Sub
     Public Sub StartCMD(Optional GG As String = "New")
@@ -135,11 +158,13 @@ Public Class UI
     End Sub
 
     Public Sub RunApp(Run_ As String, Optional arg1 As String = "Null=Nothing")
-
     End Sub
 
     Public GiveValuestoForm1 As Boolean = True
     Public WallpaperNumber As Integer = 1
+
+    Public IsOldWallpaperUsable As Boolean = False
+
     Public Sub UploadWallpaperToShell(Number As Integer, FileFormat As String)
         If FileFormat.StartsWith(".") Then
             FileFormat = FileFormat.Replace(".", "")
@@ -150,11 +175,7 @@ Public Class UI
             Dim Test As Bitmap = Bitmap.FromFile(WallpaperFolder & "\Wallpaper_" & Number.ToString & "." & FileFormat)
             'Dim sd As New PictureBox
             'sd.Load(My.Application.Info.DirectoryPath & "\Wallpapers\Wallpaper_" & Number.ToString & "." & FileFormat)
-            'Form1.Panel1.BackgroundImage = Test
-            If GiveValuestoForm1 = True Then
-                'Form1.LoadedWallpaper = Number
-                'Form1.WallpaperFileFormat = FileFormat
-            End If
+            'Form1.Panel1.BackgroundImage = Test           
         Else
             If Number = 0 Then
             Else
@@ -163,6 +184,19 @@ Public Class UI
                 UploadWallpaperToShell(Number2, FileFormat)
             End If
         End If
+    End Sub
+
+    Private mainimage As Image
+
+    Public Sub SetImage(image As Image)
+        mainimage = image
+    End Sub
+
+    Public Function GetImage() As Image
+        Return mainimage
+    End Function
+
+    Public Sub LogOut()
     End Sub
 
     Public InfoForms_Info As String = "OnlyOkButton"
@@ -306,4 +340,29 @@ Public Class UI
         ErrorMSGBox.ShowError(Text, Alert)
     End Sub
 
+    Public Sub EnableFullAppMode(IsAppFull As Boolean)
+    End Sub
+
+    Public Sub MinimizeOrCloseCurrentOpenFrameworkApp(MinimizeCurrentApp As Boolean)
+    End Sub
+
+    Public Sub ShowNotification(NotificationClass As Object)
+    End Sub
+
+    Public Sub SaveCurrentNotifications()
+    End Sub
+
+    Public Sub CheckIfNotificationExists(NotiInPath As List(Of String))
+    End Sub
+
+    Public Sub LoadNotifications()
+    End Sub
+
+    Public Sub ShowAboutDialog()
+    End Sub
+
+    Public Sub ShowAboutDialog(ProgramName As String, Version As Version, Copyright As String, MadeBy As String)
+    End Sub
+
+    Public ActionList As New List(Of CommandObject)
 End Class

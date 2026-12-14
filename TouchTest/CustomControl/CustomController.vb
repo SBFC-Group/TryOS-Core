@@ -3,7 +3,7 @@ Imports System.Reflection
 
 Namespace CustomController_Data
     Module CustomController
-        Dim host As New Cus()
+        Dim host As New CustomController_Handler()
 
         Public Sub LoadCodeParts()
             Dim pluginPath As String = Path.Combine(Application.StartupPath, "ShellApps")
@@ -17,7 +17,7 @@ Namespace CustomController_Data
                         IsShellCodeVerifyed = True
                     End If
                 Next
-                If Form1.AllowOnlyVerifyedShellCode = False Then
+                If UI.AllowOnlyVerifyedShellCode = False Then
                     IsShellCodeVerifyed = True
                 End If
                 If IsShellCodeVerifyed = False Then
@@ -29,9 +29,6 @@ Namespace CustomController_Data
                     plugin.ExecuteUISubs(UI)
                     plugin.ExecuteTryControllerSubs(TryController)
                     plugin.ConfigFormCollection(My.Application.OpenForms)
-                    If plugin.RemoveTaskbar = True Then
-                        UI.EnableFullAppMode(True)
-                    End If
                 End If
             Next
         End Sub

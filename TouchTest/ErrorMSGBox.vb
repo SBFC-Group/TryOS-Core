@@ -22,13 +22,14 @@
     End Sub
 
     Public Sub ShowError(Text As String, Alert As Alerts)
-        Me.ShowDialog()
+
         RichTextBox1.Text = Text
         If Alert = Alerts.Critical Then
         ElseIf Alert = Alerts.Exclamation Then
         ElseIf Alert = Alerts.Information Then
         ElseIf Alert = Alerts.Question Then
         End If
+        Me.ShowDialog()
     End Sub
 
     'Public Enum MsgBoxStyle

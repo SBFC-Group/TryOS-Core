@@ -6,7 +6,7 @@
 
         ReadOnly Property RemoveTaskbar As Boolean
 
-        Sub ExecuteForm1Subs(Form1_Form As Console)
+        Sub ExecuteForm1Subs(Form1_Form As Form1)
 
         Sub ExecuteUISubs(UI_Form As UI)
 

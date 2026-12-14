@@ -25,8 +25,6 @@
             UI.AllowOnlyVerifyedShellCode = False
         End If
 
-
-
         If UI.AllowOnlyVerifyedShellCode = False Then
             If UI.NeedThat = 1 Then
                 UI.ShowError("Your running in an unsafe mode. Close the program if you don't know what you're doing.", ErrorMSGBox.Alerts.Information)

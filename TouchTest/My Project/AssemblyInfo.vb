@@ -12,7 +12,7 @@ Imports System.Runtime.InteropServices
 <Assembly: AssemblyDescription("")>
 <Assembly: AssemblyCompany("SBFC Group")>
 <Assembly: AssemblyProduct("TryOS Core")>
-<Assembly: AssemblyCopyright("Copyright © SBFC Group 2025")>
+<Assembly: AssemblyCopyright("Copyright © SBFC Group 2026")>
 <Assembly: AssemblyTrademark("")>
 
 <Assembly: ComVisible(False)>
@@ -28,5 +28,5 @@ Imports System.Runtime.InteropServices
 '      Revision
 '
 
-<Assembly: AssemblyVersion("0.1.0.290")>
-<Assembly: AssemblyFileVersion("0.1.0.290")>
+<Assembly: AssemblyVersion("1.1.0.250")>
+<Assembly: AssemblyFileVersion("1.1.0.250")>
